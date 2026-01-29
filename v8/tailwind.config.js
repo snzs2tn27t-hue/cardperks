@@ -69,6 +69,15 @@ export default {
                     700: "#8f5923",
                 },
                 "ivory": "#F9FAF5",
+                // Industrial Theme Colors
+                "industrial": {
+                    "bg": "#1A1F24", // Deep Slate
+                    "steel": "#B0B8C1", // Steel Silver
+                    "safety": "#FF6B35", // Safety Orange
+                    "safety-hover": "#E65A25", // Burnt Orange
+                    "success": "#4CAF50", // Signal Green
+                    "border": "rgba(255,255,255,0.1)",
+                },
             },
             fontFamily: {
                 "sans": ["Inter", "sans-serif"],
@@ -78,6 +87,8 @@ export default {
                 "epilogue": ["Epilogue", "sans-serif"],
                 "body": ["Noto Sans", "sans-serif"],
                 "serif-premium": ["Cinzel", "serif"],
+                "industrial-heading": ['"DM Serif Display"', 'serif'],
+                "industrial-mono": ['"JetBrains Mono"', 'monospace'],
             },
             borderRadius: {
                 "DEFAULT": "0.25rem",
@@ -106,6 +117,7 @@ export default {
                 'pulse-soft': 'pulseSoft 3s infinite ease-in-out',
                 'press': 'press 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
                 'breathe-glow': 'breathe-glow 4s ease-in-out infinite',
+                'scan': 'scan 4s linear infinite',
             },
             keyframes: {
                 fadeIn: {
@@ -160,7 +172,13 @@ export default {
                 spotlightMove: {
                     '0%, 100%': { opacity: '0.4', transform: 'translateX(-5%)' },
                     '50%': { opacity: '0.6', transform: 'translateX(5%)' },
-                }
+                },
+                scan: {
+                    '0%': { top: '0%', opacity: '0' },
+                    '10%': { opacity: '1' },
+                    '90%': { opacity: '1' },
+                    '100%': { top: '100%', opacity: '0' },
+                },
             },
             animation: {
                 'fade-in': 'fadeIn 0.5s ease-out forwards',
@@ -171,6 +189,7 @@ export default {
                 'breathe': 'breathe 5s ease-in-out infinite',
                 'pulse-copper': 'pulseCopper 3s infinite',
                 'spotlight-move': 'spotlightMove 10s ease-in-out infinite',
+                'scan': 'scan 3s linear infinite',
             },
             boxShadow: {
                 'glow-copper': '0 0 20px rgba(205, 127, 50, 0.25)',
@@ -184,6 +203,9 @@ export default {
                 'tile-hover': '0 10px 30px -5px rgba(0,0,0,0.8), 0 0 0 1px rgba(184, 115, 51, 0.3), 0 0 20px rgba(184, 115, 51, 0.1)',
                 'golden-glow': '0 0 25px -5px rgba(212, 175, 55, 0.3)',
                 'strategy-glow': '0 0 40px -10px rgba(212, 175, 55, 0.15), inset 0 0 20px rgba(212, 175, 55, 0.05)',
+                // Industrial Theme Shadows
+                'industrial-lift': '4px 4px 0px 0px rgba(0,0,0,0.5)',
+                'industrial-press': '1px 1px 0px 0px rgba(0,0,0,0.5)',
             }
         },
     },

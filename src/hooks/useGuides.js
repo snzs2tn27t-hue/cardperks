@@ -58,14 +58,21 @@ export const useGuides = (options = {}) => {
             // Start new fetch
             cache.promise = (async () => {
                 try {
-                    const response = await fetch('/api/guides/');
+                    const response = await fetch('https://tracker.cheq.dpdns.org/api/v2/pages/?type=guides.GuidePage&fields=_,id,title,intro,body,tags,author,external_link');
                     if (!response.ok) {
                         throw new Error('Failed to fetch guides');
                     }
                     const data = await response.json();
 
                     let processedData = data;
-                    if (data.results && Array.isArray(data.results)) {
+                    if (data.items && Array.isArray(data.items)) {
+                        processedData = data.items.map(item => ({
+                            ...item,
+                            description: item.intro,
+                            link: item.external_link,
+                            embedHtml: item.body && item.body.length > 0 && item.body[0].type === 'embed' ? item.body[0].value : null
+                        }));
+                    } else if (data.results && Array.isArray(data.results)) {
                         processedData = data.results;
                     }
 

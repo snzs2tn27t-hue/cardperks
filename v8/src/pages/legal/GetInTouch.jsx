@@ -15,40 +15,21 @@ export default function GetInTouch() {
                     </div>
 
                     <nav className="flex flex-col gap-2">
-                        <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-theme-secondary hover:text-theme-primary hover:bg-theme-surface transition-all duration-200 group" href="#">
+                        <Link to="/" className="flex items-center gap-3 px-4 py-3 rounded-lg text-theme-secondary hover:text-theme-primary hover:bg-theme-surface transition-all duration-200 group">
                             <span className="material-symbols-outlined text-theme-muted group-hover:text-accent-secondary transition-colors">dashboard</span>
                             <span className="text-sm font-medium">Dashboard</span>
-                        </a>
-                        <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-theme-secondary hover:text-theme-primary hover:bg-theme-surface transition-all duration-200 group" href="#">
+                        </Link>
+                        <Link to="/cards" className="flex items-center gap-3 px-4 py-3 rounded-lg text-theme-secondary hover:text-theme-primary hover:bg-theme-surface transition-all duration-200 group">
                             <span className="material-symbols-outlined text-theme-muted group-hover:text-accent-secondary transition-colors">credit_card</span>
                             <span className="text-sm font-medium">Cards</span>
-                        </a>
-                        <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-theme-secondary hover:text-theme-primary hover:bg-theme-surface transition-all duration-200 group" href="#">
-                            <span className="material-symbols-outlined text-theme-muted group-hover:text-accent-secondary transition-colors">bar_chart</span>
-                            <span className="text-sm font-medium">Analysis</span>
-                        </a>
+                        </Link>
                         <div className="h-px bg-theme-border my-2 mx-4 opacity-50"></div>
-                        <a className="relative flex items-center gap-3 px-4 py-3 bg-theme-surface text-theme-primary transition-all duration-200 overflow-hidden group" href="#">
+                        <div className="relative flex items-center gap-3 px-4 py-3 bg-theme-surface text-theme-primary transition-all duration-200 overflow-hidden group">
                             <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-copper shadow-[0_0_10px_rgba(187,112,42,0.5)]"></div>
                             <span className="material-symbols-outlined text-accent-secondary">support_agent</span>
                             <span className="text-sm font-bold z-10 tracking-wide">Get in Touch</span>
-                        </a>
-                        <a className="flex items-center gap-3 px-4 py-3 rounded-lg text-theme-secondary hover:text-theme-primary hover:bg-theme-surface transition-all duration-200 group" href="#">
-                            <span className="material-symbols-outlined text-theme-muted group-hover:text-accent-secondary transition-colors">settings</span>
-                            <span className="text-sm font-medium">Settings</span>
-                        </a>
+                        </div>
                     </nav>
-                </div>
-
-                <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-theme-surface border border-theme-border group cursor-pointer hover:border-copper/30 transition-colors">
-                    <div className="size-9 rounded-full bg-gradient-to-br from-theme-surface to-theme-bg flex items-center justify-center text-accent-secondary font-serif font-bold text-xs border border-copper/20 group-hover:border-copper transition-colors shadow-inner">
-                        VL
-                    </div>
-                    <div className="flex flex-col overflow-hidden">
-                        <p className="text-theme-primary text-sm font-bold truncate font-serif">Vaibhav Lodha</p>
-                        <p className="text-theme-secondary text-[10px] uppercase tracking-wider truncate">Pro Member</p>
-                    </div>
-                    <span className="material-symbols-outlined text-theme-muted text-lg ml-auto group-hover:text-theme-primary transition-colors">more_vert</span>
                 </div>
             </aside>
 
@@ -64,15 +45,6 @@ export default function GetInTouch() {
                             <span className="material-symbols-outlined text-[16px] mx-3 text-theme-muted">chevron_right</span>
                             <span className="text-accent-secondary font-semibold">Contact</span>
                         </div>
-                    </div>
-                    <div className="flex items-center gap-4">
-                        <button className="flex items-center justify-center size-10 rounded-full text-theme-secondary hover:bg-theme-surface hover:text-theme-primary border border-transparent hover:border-theme-border transition-all relative group">
-                            <span className="material-symbols-outlined text-[22px] group-hover:animate-pulse">notifications</span>
-                            <span className="absolute top-2.5 right-2.5 size-2 bg-copper rounded-full ring-2 ring-theme-bg"></span>
-                        </button>
-                        <button className="flex items-center justify-center size-10 rounded-full text-theme-secondary hover:bg-theme-surface hover:text-theme-primary border border-transparent hover:border-theme-border transition-all">
-                            <span className="material-symbols-outlined text-[22px]">help</span>
-                        </button>
                     </div>
                 </header>
 
@@ -107,7 +79,6 @@ export default function GetInTouch() {
                                 <div className="relative z-10 mt-8">
                                     <button className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-theme-bg border border-copper text-theme-primary rounded-lg transition-all duration-300 hover:shadow-[0_0_15px_rgba(187,112,42,0.2)] font-bold tracking-wide text-sm">
                                         <span>DM on X</span>
-                                        <span className="opacity-70 font-normal text-xs">(@vaibhav_lodha)</span>
                                     </button>
                                 </div>
                             </div>

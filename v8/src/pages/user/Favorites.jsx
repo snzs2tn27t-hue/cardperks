@@ -1,39 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useFavorites } from '../../context/FavoritesContext';
-
-// Import data sources - these would typically come from APIs or centralized data files
-const allVouchers = [
-    { id: 1, name: 'Amazon Pay', category: 'Shopping', rate: '98.5%', trend: '+0.5%', trendType: 'up', icon: 'shopping_bag', color: 'text-orange-400' },
-    { id: 2, name: 'Swiggy Money', category: 'Food & Dining', rate: '96.0%', trend: 'Stable', trendType: 'stable', icon: 'restaurant', color: 'text-orange-500' },
-    { id: 3, name: 'Myntra Luxe', category: 'Fashion', rate: '94.2%', trend: '-1.2%', trendType: 'down', icon: 'checkroom', color: 'text-pink-400' },
-    { id: 4, name: 'Flipkart', category: 'Shopping', rate: '97.0%', trend: '+0.3%', trendType: 'up', icon: 'shopping_cart', color: 'text-blue-400' },
-    { id: 5, name: 'Zomato', category: 'Food & Dining', rate: '95.5%', trend: 'Stable', trendType: 'stable', icon: 'dinner_dining', color: 'text-red-400' },
-];
-
-const allCards = [
-    { id: 1, name: 'HDFC Infinia Metal', bank: 'HDFC BANK', tier: 'Super Premium', rewardRate: '3.3% - 33%', annualFee: '₹12,500 + GST', image: '/assets/cards/hdfc-infinia.webp', bgFrom: '#1a120b', bgTo: '#2b2016' },
-    { id: 2, name: 'Axis Magnus Burgundy', bank: 'AXIS BANK', tier: 'Premium Lifestyle', rewardRate: '4.8% - 24%', annualFee: '₹30,000 + GST', image: '/assets/cards/axis-magnus.webp', bgFrom: '#3b211a', bgTo: '#1a110d' },
-    { id: 3, name: 'ICICI Sapphiro', bank: 'ICICI BANK', tier: 'Super Premium', rewardRate: '2% - 10%', annualFee: '₹6,500 + GST', image: '/assets/cards/icici-sapphiro.webp', bgFrom: '#1a2030', bgTo: '#0d1520' },
-];
-
-const allGuides = [
-    { id: 1, title: 'Wealth Preservation in Volatile Markets', category: 'Wealth Management', readTime: '12 min read' },
-    { id: 2, title: 'The 2024 Metal Card Hierarchy', category: 'Cards', readTime: '8 min read' },
-    { id: 3, title: 'Unlocking First Class Upgrades', category: 'Travel', readTime: '5 min read' },
-];
-
-const allArticles = [
-    { id: 4, title: 'Amex Platinum vs. Axis Magnus: The 2024 Showdown', category: 'Analysis', readTime: '6 min read' },
-    { id: 5, title: 'Concierge Secrets: Booking Impossible Tables', category: 'Lifestyle', readTime: '4 min' },
-    { id: 6, title: 'Hidden Lounge Networks in SE Asia', category: 'Travel', readTime: '5 min' },
-];
-
-const allBanking = [
-    { id: 'hdfc-imperia', bank: 'HDFC', tierType: 'Private Wealth', tierName: 'Imperia Banking', tagline: 'Top-tier wealth management for HNWIs.', bankColor: '#004c8f' },
-    { id: 'icici-wealth', bank: 'ICICI', tierType: 'Wealth Mgmt', tierName: 'Wealth Management', tagline: 'Holistic family banking solutions.', bankColor: '#f37e20' },
-    { id: 'axis-burgundy', bank: 'AXIS', tierType: 'Burgundy', tierName: 'Burgundy', tagline: 'Curated banking for the affluent.', bankColor: '#97144d' },
-];
+import { allCards } from '../../data/creditCards';
+import { allVouchers } from '../../data/vouchers';
+import { latestInsights } from '../../data/guides';
+import { bankingTiers } from '../../data/banking';
 
 const tabs = ['All', 'Vouchers', 'Cards', 'Banking', 'Guides'];
 
@@ -43,10 +14,9 @@ export default function Favorites() {
 
     // Filter data based on favorited IDs
     const favoriteVouchers = allVouchers.filter(v => favorites.vouchers?.has(v.id));
-    const favoriteCards = allCards.filter(c => favorites.cards?.has(c.id));
-    const favoriteGuides = allGuides.filter(g => favorites.guides?.has(g.id));
-    const favoriteArticles = allArticles.filter(a => favorites.articles?.has(a.id));
-    const favoriteBanking = allBanking.filter(b => favorites.banking?.has(b.id));
+    const favoriteCards = allCards.filter(c => favorites.cards?.has(c.id) || favorites.cards?.has(c.slug));
+    const favoriteGuides = latestInsights.filter(g => favorites.guides?.has(g.id));
+    const favoriteBanking = bankingTiers.filter(b => favorites.banking?.has(b.id));
 
     const showVouchers = activeTab === 'All' || activeTab === 'Vouchers';
     const showCards = activeTab === 'All' || activeTab === 'Cards';
@@ -276,20 +246,24 @@ export default function Favorites() {
                     )}
 
                     {/* Guides Section */}
-                    {showGuides && (favoriteGuides.length > 0 || favoriteArticles.length > 0) && (
+                    {showGuides && favoriteGuides.length > 0 && (
                         <section className="mb-12">
                             <div className="mb-6 flex items-center justify-between">
                                 <h2 className="flex items-center gap-2 text-xl font-bold text-warm-white">
                                     <span className="material-symbols-outlined text-primary">menu_book</span>
                                     Saved Guides & Articles
                                 </h2>
-                                <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary ring-1 ring-primary/20">{favoriteGuides.length + favoriteArticles.length} Saved</span>
+                                <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary ring-1 ring-primary/20">{favoriteGuides.length} Saved</span>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {[...favoriteGuides, ...favoriteArticles].map((guide) => (
+                                {favoriteGuides.map((guide) => (
                                     <div key={guide.id} className="flex flex-col gap-4 rounded-xl border border-white/5 bg-theme-surface p-4 transition-all hover:border-primary/30 sm:flex-row">
                                         <div className="aspect-video w-full overflow-hidden rounded-lg bg-theme-surface sm:w-40 shrink-0 flex items-center justify-center">
-                                            <span className="material-symbols-outlined text-4xl text-theme-muted">article</span>
+                                            {guide.image ? (
+                                                <img src={guide.image} alt={guide.title} className="w-full h-full object-cover" />
+                                            ) : (
+                                                <span className="material-symbols-outlined text-4xl text-theme-muted">article</span>
+                                            )}
                                         </div>
                                         <div className="flex flex-1 flex-col justify-between">
                                             <div className="flex flex-col gap-1">
@@ -298,7 +272,7 @@ export default function Favorites() {
                                                     <button
                                                         className="flex h-6 w-6 items-center justify-center rounded-full text-red-500 transition-colors hover:bg-red-500/10"
                                                         title="Remove from Favourites"
-                                                        onClick={() => toggleFavorite(favoriteGuides.includes(guide) ? 'guides' : 'articles', guide.id)}
+                                                        onClick={() => toggleFavorite('guides', guide.id)}
                                                     >
                                                         <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>favorite</span>
                                                     </button>
@@ -308,7 +282,7 @@ export default function Favorites() {
                                             <div className="flex items-center justify-between mt-3">
                                                 <div className="flex items-center gap-2 text-xs text-accent-dim">
                                                     <span className="material-symbols-outlined text-[14px] text-accent-secondary">schedule</span>
-                                                    {guide.readTime}
+                                                    {guide.readTime || '5 min read'}
                                                 </div>
                                                 <Link to="/guides" className="text-xs font-bold text-accent-dim hover:text-primary">Read Now</Link>
                                             </div>

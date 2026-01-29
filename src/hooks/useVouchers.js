@@ -59,7 +59,7 @@ export const useVouchers = (options = {}) => {
             // Start new fetch and assign to cache.promise
             cache.promise = (async () => {
                 try {
-                    const response = await fetch('/api/vouchers/');
+                    const response = await fetch('https://tracker.cheq.dpdns.org/api/vouchers/');
                     if (!response.ok) {
                         throw new Error(`API Error: ${response.status} ${response.statusText}`);
                     }

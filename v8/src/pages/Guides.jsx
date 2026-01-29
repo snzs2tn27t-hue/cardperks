@@ -1,93 +1,61 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useFavorites } from '../context/FavoritesContext';
+import {
+    categories,
+    tags,
+    featuredGuides,
+    latestInsights as staticLatestInsights,
+    trendingArticles
+} from '../data/guides';
 
-const categories = [
-    { id: 'wealth', label: 'Wealth Management', active: true },
-    { id: 'cards', label: 'Credit Card Optimization' },
-    { id: 'investment', label: 'Investment Strategies' },
-    { id: 'tax', label: 'Tax Planning' },
-    { id: 'luxury', label: 'Luxury Lifestyle' },
-];
+// Helper to transform API data to UI model
+const transformGuide = (item) => ({
+    id: item.id || Math.random(),
+    title: item.title,
+    description: item.intro || "No description available",
+    category: item.tags?.[0] || 'General',
+    categoryBadge: 'Analysis',
+    readTime: '5 min read',
+    author: typeof item.author === 'string' ? item.author : 'VoucherTracker Team',
+    authorRole: 'Contributor',
+    authorImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCdP6EOC2bxIrZJ2wV5QkHHBr1TOIdgu7K-sZ0-3B42UNBK6_kBa6gBRMA2Dc0Mn7xm2XS98aVm22oU-lup03B50yZp8NUUMIyMs6Tys4yE_53gz-O_HyEvdzmAqbsE23KaNMI183hqNEnN_E_oC1Pt0OGRar6rQ2OjvJG12qgH9DslCswMeWqNtK9pqTLnRVhTIJ1-iqTPCo1ffwbFgKldcT0tgb_ZlfStL65KuwwjPVBPA9ikqzgPMk4v2kmjawpEd0T2cZks4fSp',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBkxQln9oDsdxHJQgjFEu-RuNGehfJYn1o_ACH1YOtzJV3Rz80fNc5fP5A__mV7qlExPcpDLtVxhJlF03gX6DRQFLHJ3dl1pgaAiwU0yHHpQcLbGKUtpSTmXvPSdg4wMJLuXAsC5MoWd6ElpgSK-xgeCpKlxD1zWOBiqDXWxbFx0KeFLv9OybVt3BvMDhzT0HuWJGkbUrYX3uHgxpB04MZVSdEUak2_seZdK1Bvl_7lIaz4SL3tZivRzaBxDbWnfV266tHi6-3_rkYR',
+    featured: false,
+    externalLink: item.external_link
+});
 
-const tags = ['#Magnus', '#Infinia', '#Forex'];
 
-const featuredGuides = {
-    main: {
-        id: 1,
-        title: 'Wealth Preservation in Volatile Markets',
-        description: 'Strategic allocation assets that hedge against inflation while maintaining liquidity for high-net-worth portfolios.',
-        category: 'Wealth Management',
-        readTime: '12 min read',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCAXnMUh1XAox8jCMF1w6w-HtbIBAkSVhzo9YRxNcuuEKWtUCvi_hkvkWTb8TxiRdD3EqEROLezJzXAZ-GSb-8AQisH20808J_neph3LnmqZFdKgza6SovuTQlfcsyeLBqaihfCmQmelNk6DYA9yFSUm10N51cCZ-QluJ1McbTUp0h4B61x0yTKDeL5ZzcQ-LF4FeOAw-TCfZCykiJoSsxaEZVDXi2tKQ-59y1wpv8ObvjAzVm0_lGxNHHjRFSoYil7Yw-Yz0_UY_U3',
-    },
-    side: [
-        {
-            id: 2,
-            title: 'The 2024 Metal Card Hierarchy',
-            category: 'Cards',
-            readTime: '8 min read',
-            image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB54RqoRbXM4iXADxc3JTAEY8inrRe_CpAajICKB9dKQ69ZJQRXQTInPN9N0szwIV3pUp55_-EoTJGyC-014brOl6XSLICk29LmFokz32GnZp5s730ZuIlYDhFNXxqH0n6iPbsrMttiZFJsyXrcrLzy_elYHnfr3d9NcqosP3VJS4j4yqq9s89OCE0-YeIaaDZZFwbz0E-HnMUYyjY8yD1YDHR5gkYMSAgUPVRNbKNlcxJxvPL1b7PMjBdbbwrDE3i3cX4xL7hYFoLK',
-        },
-        {
-            id: 3,
-            title: 'Unlocking First Class Upgrades',
-            category: 'Travel',
-            readTime: '5 min read',
-            image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDmglLYszM9JkwUU3Fl2l9SMVuL-X1bJ0O2U4_p-XLszFbhQIaUOcJiDHi1XJWMIeGQmrd6IjwyT_TIdxb0-AnMUxRfSxjM5Vko-V3s3R1m41IqGwz7HeQqwgCTN4aXZ6iTQh0gz0m-4jvZiR_JZSbwdk7Wp1uIJZiEScJ2YwDiBL0-Fz6Se8D_k1fyxsAfJgVVMS4KTtHbHZmjsjpNvLLJioMQqHoEEFSWrxbwFYhQCj-rzgm5qtZJDsJ6rVRdvvAM3Z_vLEWIiu_D',
-        },
-    ],
-};
-
-const latestInsights = [
-    {
-        id: 4,
-        title: 'Amex Platinum vs. Axis Magnus: The 2024 Showdown',
-        description: 'Devaluation updates have changed the game. We break down the math for spenders over ₹10L per annum to help you decide.',
-        category: 'Credit Optimization',
-        categoryBadge: 'Analysis',
-        readTime: '6 min read',
-        author: 'Sarah Jenkins',
-        authorRole: 'Senior Analyst',
-        authorImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuABFlT7HPrdv3VNeM7-ZJwZgVoQ4gFEyUcdVELHV3HllZ0LlvrIbT7BoQUMPJyy4XpeIZ73imz9DcV4Y4YS10L9sw_mHSSR5Joh2NcubmkW3LR3NsbtTQ7xOlDT35vh6Zpd3L8jUee1c_chptLqKoMyM-2swRdrKxmYJdx6ECRu87f7Wtn6YMZYtSvDDEkT6L9WDXbXX3UiRplSbk2bAzBrP1xceX6DcXlwIh1jInXf_eXRShLQ5FWFDe_hJ9FtH8zHuo3ixUs6yKEJ',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBkxQln9oDsdxHJQgjFEu-RuNGehfJYn1o_ACH1YOtzJV3Rz80fNc5fP5A__mV7qlExPcpDLtVxhJlF03gX6DRQFLHJ3dl1pgaAiwU0yHHpQcLbGKUtpSTmXvPSdg4wMJLuXAsC5MoWd6ElpgSK-xgeCpKlxD1zWOBiqDXWxbFx0KeFLv9OybVt3BvMDhzT0HuWJGkbUrYX3uHgxpB04MZVSdEUak2_seZdK1Bvl_7lIaz4SL3tZivRzaBxDbWnfV266tHi6-3_rkYR',
-        featured: true,
-    },
-    {
-        id: 5,
-        title: 'Concierge Secrets: Booking Impossible Tables',
-        description: 'How to leverage your Visa Infinite or Amex Centurion concierge to unlock dining experiences unavailable to the public.',
-        category: 'Luxury Dining',
-        categoryBadge: 'Lifestyle',
-        readTime: '4 min',
-        author: 'Arun Verma',
-        authorImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCdP6EOC2bxIrZJ2wV5QkHHBr1TOIdgu7K-sZ0-3B42UNBK6_kBa6gBRMA2Dc0Mn7xm2XS98aVm22oU-lup03B50yZp8NUUMIyMs6Tys4yE_53gz-O_HyEvdzmAqbsE23KaNMI183hqNEnN_E_oC1Pt0OGRar6rQ2OjvJG12qgH9DslCswMeWqNtK9pqTLnRVhTIJ1-iqTPCo1ffwbFgKldcT0tgb_ZlfStL65KuwwjPVBPA9ikqzgPMk4v2kmjawpEd0T2cZks4fSp',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAK1HhwxDHF9HlPCMSW2N7iIzV3d3GNlcAfMhQ-l_fVL2YvJtJW30uOBRP51QH3s8AwQ1g6dAY8IvWH3bQgleVeG8p89VRjWMDNFVCMoukdL34uMhkghYP0YU2O3bolD7DZUOwpGBptwc3So213oVZSlVlEmcEhJxHQiH3XLLt7YVUq5aGFqGJJjqp-x8piMZrlR3XMuV4qdsUORoTbuvlh_4J_zoS7O4vyzGj52x440OxYCqhxmkmkrHaikKE4gLY16-8kPHSoiKWX',
-    },
-    {
-        id: 6,
-        title: 'Hidden Lounge Networks in SE Asia',
-        description: 'Beyond Priority Pass: Discovering exclusive boutique lounges accessible via specific premium Asian credit cards.',
-        category: 'Rewards',
-        categoryBadge: 'Travel',
-        readTime: '5 min',
-        author: 'Elena Roy',
-        authorImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC9W68ZYJhAxKy8CCR6gkbBRbE8Mc9oT1EUmTfBD1q9_JXhQInOu7gJORHEcgAWvRwKVA8k2FnSHtubjqf7NjYkGIA1RqQ26mOJWV__VL9GydbyyZ7-YGJK3xeGXlRJYCBbGEOukAaZ1MwIwngYVC6TszQHfVUWaxPfrSzn-qOodiqDbUDzoYzlmncbTYWwSNKgCCvMyZC3TLQ7D8kSh5bVVhPGpdovoVnCzZtcBp8rg7Fb3OD3bdHL2ZMwJ456qrjRCXhJ7TDNky18',
-        image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDmglLYszM9JkwUU3Fl2l9SMVuL-X1bJ0O2U4_p-XLszFbhQIaUOcJiDHi1XJWMIeGQmrd6IjwyT_TIdxb0-AnMUxRfSxjM5Vko-V3s3R1m41IqGwz7HeQqwgCTN4aXZ6iTQh0gz0m-4jvZiR_JZSbwdk7Wp1uIJZiEScJ2YwDiBL0-Fz6Se8D_k1fyxsAfJgVVMS4KTtHbHZmjsjpNvLLJioMQqHoEEFSWrxbwFYhQCj-rzgm5qtZJDsJ6rVRdvvAM3Z_vLEWIiu_D',
-    },
-];
-
-const trendingArticles = [
-    { id: 1, title: 'Maximizing Reward Points on Fuel Spends', readTime: '3 min read', date: 'Yesterday' },
-    { id: 2, title: 'Tax Implications of International Credit Card Usage', readTime: '5 min read', date: 'Oct 22' },
-    { id: 3, title: 'Hidden Benefits of the Axis Burgundy Account', readTime: '7 min read', date: 'Oct 20' },
-    { id: 4, title: 'Is the Taj Epicure Membership Worth It?', readTime: '4 min read', date: 'Oct 18' },
-];
 
 export default function Guides() {
     const [selectedCategory, setSelectedCategory] = useState('wealth');
     const [searchQuery, setSearchQuery] = useState('');
+    const [latestInsights, setLatestInsights] = useState(staticLatestInsights);
+    const [loading, setLoading] = useState(false);
+    const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
     const { isFavorite, toggleFavorite, getFavoriteCount, clearFavorites, notification } = useFavorites();
+
+    useEffect(() => {
+        const fetchGuides = async () => {
+            setLoading(true);
+            try {
+                const response = await fetch('/api/v2/pages/?type=guides.GuidePage&fields=_,id,title,intro,body,tags,author,external_link');
+                if (!response.ok) throw new Error('Failed to fetch');
+                const data = await response.json();
+                if (data.items && data.items.length > 0) {
+                    const mappedGuides = data.items.map(transformGuide);
+                    setLatestInsights(prev => [...mappedGuides, ...prev]);
+                }
+            } catch (err) {
+                console.error("Error fetching guides:", err);
+                // Fallback is already set
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchGuides();
+    }, []);
 
     const handleToggleFavorite = (e, id, type) => {
         e.stopPropagation();
@@ -100,8 +68,26 @@ export default function Guides() {
 
     return (
         <div className="flex h-full w-full">
-            {/* Sidebar */}
-            <aside className="hidden lg:flex w-72 flex-col border-r border-theme-border bg-theme-surface overflow-y-auto flex-shrink-0">
+            {/* Mobile Sidebar Overlay */}
+            {mobileSidebarOpen && (
+                <div
+                    className="lg:hidden fixed inset-0 bg-black/60 z-40"
+                    onClick={() => setMobileSidebarOpen(false)}
+                />
+            )}
+
+            {/* Sidebar - desktop always visible, mobile as drawer */}
+            <aside className={`${mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 fixed lg:relative z-50 lg:z-auto w-72 flex-col border-r border-theme-border bg-theme-surface overflow-y-auto flex-shrink-0 transition-transform duration-300 h-full flex`}>
+                {/* Mobile close button */}
+                <div className="lg:hidden flex items-center justify-between p-4 border-b border-theme-border">
+                    <span className="text-warm-white font-bold">Filters</span>
+                    <button
+                        onClick={() => setMobileSidebarOpen(false)}
+                        className="size-8 flex items-center justify-center rounded-full bg-theme-surface-hover text-accent-dim hover:text-warm-white transition-colors"
+                    >
+                        <span className="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+                </div>
                 <div className="p-6">
                     {/* Search */}
                     <div className="mb-8 relative">
@@ -152,18 +138,7 @@ export default function Guides() {
                         ))}
                     </div>
 
-                    {/* Premium Digest CTA */}
-                    <div className="mt-auto pt-10 pb-4">
-                        <div className="p-5 rounded-xl bg-gradient-to-br from-[#120b09] to-[#1f1512] border border-theme-border relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 -mt-6 -mr-6 size-20 bg-copper/10 rounded-full blur-xl"></div>
-                            <div className="flex items-center gap-2 mb-2">
-                                <span className="material-symbols-outlined text-primary text-[20px]">diamond</span>
-                                <h4 className="text-warm-white font-display font-semibold relative z-10">Premium Digest</h4>
-                            </div>
-                            <p className="text-xs text-accent-dim mb-4 relative z-10 font-light leading-relaxed">Exclusive insights delivered to your inbox every Monday.</p>
-                            <button className="w-full py-2 text-xs font-bold text-theme-bg bg-primary hover:bg-primary-hover rounded transition-colors uppercase tracking-wider relative z-10">Subscribe</button>
-                        </div>
-                    </div>
+
                 </div>
             </aside>
 
@@ -176,8 +151,16 @@ export default function Guides() {
                             <span className="text-accent-secondary text-xs font-bold uppercase tracking-[0.2em] mb-2 block">Editorial Hub</span>
                             <h1 className="text-4xl md:text-5xl font-display font-bold text-warm-white">Guides <span className="font-light text-accent-dim italic">&</span> Insights</h1>
                         </div>
-                        <div className="hidden md:block">
-                            <span className="text-accent-dim text-sm font-light italic">Curated for the modern investor</span>
+                        <div className="flex items-center gap-3">
+                            {/* Mobile filter button */}
+                            <button
+                                onClick={() => setMobileSidebarOpen(true)}
+                                className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-lg bg-theme-surface-hover border border-theme-border text-warm-white text-sm font-medium transition-all hover:border-primary/50"
+                            >
+                                <span className="material-symbols-outlined text-[18px]">filter_alt</span>
+                                Filters
+                            </button>
+                            <span className="hidden md:block text-accent-dim text-sm font-light italic">Curated for the modern investor</span>
                         </div>
                     </div>
 
@@ -306,7 +289,11 @@ export default function Guides() {
                             <div className="lg:col-span-8 flex flex-col">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                                     {latestInsights.map((article, idx) => (
-                                        <article key={article.id} className={`group relative flex ${article.featured ? 'md:col-span-2 flex-col sm:flex-row' : 'flex-col'} bg-theme-surface border border-theme-border rounded-2xl overflow-hidden hover:border-copper/30 transition-all duration-300 shadow-lg`}>
+                                        <article
+                                            key={article.id}
+                                            className={`group relative flex ${article.featured ? 'md:col-span-2 flex-col sm:flex-row' : 'flex-col'} bg-theme-surface border border-theme-border rounded-2xl overflow-hidden hover:border-copper/30 transition-all duration-300 shadow-lg cursor-pointer`}
+                                            onClick={() => article.externalLink && window.open(article.externalLink, '_blank')}
+                                        >
                                             <div className={`${article.featured ? 'sm:w-2/5 h-64 sm:h-auto' : 'h-48'} overflow-hidden relative`}>
                                                 <div
                                                     className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
@@ -416,27 +403,7 @@ export default function Guides() {
                         </div>
                     </section>
 
-                    {/* Newsletter Section */}
-                    <section className="mt-16 bg-gradient-to-r from-[#1f1512] to-[#120b09] rounded-2xl p-8 md:p-12 relative overflow-hidden border border-theme-border">
-                        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 bg-primary rounded-full mix-blend-screen filter blur-[100px] opacity-10"></div>
-                        <div className="absolute bottom-0 left-0 -mb-10 -ml-10 w-64 h-64 bg-copper rounded-full mix-blend-overlay filter blur-[80px] opacity-10"></div>
-                        <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-                            <div className="max-w-xl">
-                                <h2 className="text-2xl md:text-3xl font-bold text-warm-white mb-3 font-display">Don't Miss the Next Devaluation Update</h2>
-                                <p className="text-accent-dim font-light">Join 15,000+ premium members receiving weekly alerts on credit card reward changes and bonus offers.</p>
-                            </div>
-                            <div className="w-full md:w-auto flex flex-col sm:flex-row gap-3">
-                                <input
-                                    className="bg-black/20 border border-white/10 text-warm-white rounded-lg px-4 py-3 min-w-[280px] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary placeholder-white/20 transition-all"
-                                    placeholder="Your work email"
-                                    type="email"
-                                />
-                                <button className="bg-primary text-theme-bg font-bold px-6 py-3 rounded-lg hover:bg-primary-hover transition-colors whitespace-nowrap shadow-lg shadow-black/20">
-                                    Subscribe
-                                </button>
-                            </div>
-                        </div>
-                    </section>
+
                 </div>
             </main>
 

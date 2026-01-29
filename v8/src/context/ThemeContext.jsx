@@ -137,6 +137,60 @@ const themes = {
             body: 'Inter',
         },
     },
+    ivory: {
+        id: 'ivory',
+        name: 'Ivory & Gold',
+        tagline: 'Classic Elegance, Light Refined',
+        colors: {
+            bg: '#F8F7F4',
+            bgAlt: '#FFFFFF',
+            surface: '#FFFFFF',
+            surfaceHover: '#F0EDE8',
+            accent: '#B8860B',
+            accentHover: '#DAA520',
+            accentDim: '#8B6914',
+            accentSecondary: '#705224',
+            textPrimary: '#1A1A1A',
+            textSecondary: '#4A4A4A',
+            textMuted: '#7A7A7A',
+            border: '#E5E2DC',
+            borderAccent: '#D4AF37',
+            scrollbarTrack: '#F0EDE8',
+            scrollbarThumb: '#D4C5A9',
+            scrollbarHover: '#B8860B',
+        },
+        fonts: {
+            headline: 'Playfair Display',
+            body: 'Inter',
+        },
+    },
+    industrial: {
+        id: 'industrial',
+        name: 'Industrial Steel',
+        tagline: 'Mechanical Precision, Rugged Utility',
+        colors: {
+            bg: '#1A1F24',
+            bgAlt: '#14181C',
+            surface: '#252B32',
+            surfaceHover: '#2D343C',
+            accent: '#FF6B35', // Safety Orange
+            accentHover: '#E65A25',
+            accentDim: '#B0B8C1', // Using Steel Silver for dim accent to fit the theme
+            accentSecondary: '#B0B8C1', // Steel Silver
+            textPrimary: '#E8EAED',
+            textSecondary: '#B0B8C1',
+            textMuted: '#6C757D',
+            border: 'rgba(255,255,255,0.1)',
+            borderAccent: '#FF6B35',
+            scrollbarTrack: '#1A1F24',
+            scrollbarThumb: '#B0B8C1',
+            scrollbarHover: '#FF6B35',
+        },
+        fonts: {
+            headline: '"DM Serif Display", serif',
+            body: '"JetBrains Mono", monospace',
+        },
+    },
 };
 
 const ThemeContext = createContext(undefined);

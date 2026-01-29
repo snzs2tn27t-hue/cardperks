@@ -6,7 +6,7 @@ export default function Layout() {
     const location = useLocation();
 
     // Pages that have their own sidebar or don't need the global sidebar
-    const pagesWithoutSidebar = ['/vouchers', '/cards', '/banking', '/guides', '/settings', '/tools/perk-ai'];
+    const pagesWithoutSidebar = ['/', '/vouchers', '/cards', '/banking', '/guides', '/settings', '/tools/perk-ai'];
     const showSidebar = !pagesWithoutSidebar.some(p => location.pathname === p || location.pathname.startsWith(p + '/'));
 
     return (

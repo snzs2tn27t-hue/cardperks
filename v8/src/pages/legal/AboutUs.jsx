@@ -147,7 +147,7 @@ export default function AboutUs() {
                         </div>
                     </section>
 
-                    {/* Founder Section */}
+                    {/* Mission Section */}
                     <section className="max-w-4xl mx-auto">
                         <div className="relative bg-gradient-to-br from-theme-surface to-theme-surface border border-primary/40 p-10 md:p-16 rounded-sm overflow-hidden shadow-2xl">
                             <div className="absolute top-0 right-0 p-48 bg-primary/5 rounded-full blur-[100px] -mr-20 -mt-20 pointer-events-none"></div>
@@ -156,27 +156,24 @@ export default function AboutUs() {
                                 <div className="flex-shrink-0 relative group">
                                     <div className="h-40 w-40 rounded-full p-2 border border-primary/40 group-hover:border-accent transition-colors duration-500">
                                         <div className="h-full w-full rounded-full bg-theme-border flex items-center justify-center">
-                                            <span className="text-accent text-4xl font-serif font-bold">VL</span>
+                                            <span className="material-symbols-outlined text-accent text-5xl">diamond</span>
                                         </div>
                                     </div>
                                     <div className="absolute -bottom-3 left-1/2 transform -translate-x-1/2 bg-theme-bg border border-primary text-accent text-[10px] uppercase font-bold px-3 py-1 rounded-full tracking-widest shadow-lg">
-                                        Founder
+                                        Team
                                     </div>
                                 </div>
 
                                 <div className="flex-1 pt-2">
-                                    <h3 className="font-serif text-4xl text-accent font-bold mb-2">Vaibhav Lodha</h3>
-                                    <p className="text-theme-primary text-sm tracking-[0.2em] uppercase mb-8 opacity-90">Creator & Lead Architect</p>
+                                    <h3 className="font-serif text-4xl text-accent font-bold mb-2">Our Mission</h3>
+                                    <p className="text-theme-primary text-sm tracking-[0.2em] uppercase mb-8 opacity-90">Maximize Value. Minimize Effort.</p>
                                     <blockquote className="text-xl text-theme-primary font-light italic mb-10 leading-relaxed opacity-90">
-                                        "I built CardPerks because I was tired of spreadsheets. I wanted a dashboard that respected both my time and my wallet."
+                                        "We built CardPerks because we were tired of spreadsheets. We wanted a dashboard that respects both your time and your wallet."
                                     </blockquote>
                                     <div className="flex flex-wrap justify-center md:justify-start gap-6">
-                                        <a className="px-8 py-3 bg-theme-bg border border-primary/60 text-theme-primary text-sm hover:border-accent hover:text-accent transition-all duration-300 rounded-sm uppercase tracking-widest font-medium" href="#">
-                                            Contact
-                                        </a>
-                                        <a className="px-8 py-3 bg-theme-bg border border-primary/60 text-theme-primary text-sm hover:border-accent hover:text-accent transition-all duration-300 rounded-sm uppercase tracking-widest font-medium" href="#">
-                                            View Source
-                                        </a>
+                                        <Link to="/contact" className="px-8 py-3 bg-theme-bg border border-primary/60 text-theme-primary text-sm hover:border-accent hover:text-accent transition-all duration-300 rounded-sm uppercase tracking-widest font-medium">
+                                            Contact Us
+                                        </Link>
                                     </div>
                                 </div>
                             </div>

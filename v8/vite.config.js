@@ -11,6 +11,10 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api\/perk-ai/, '/webhook/e0d56849-6354-495f-9713-9ff792f391c5'),
       },
+      '/api': {
+        target: 'https://tracker.cheq.dpdns.org',
+        changeOrigin: true,
+      },
     },
   },
 })

@@ -398,7 +398,7 @@ const AskAI = () => {
         }
     }, [messages]);
 
-    const processQuery = (query) => {
+    const processQueryLocal = (query) => {
         const lowerQuery = query.toLowerCase();
         let response = { content: '', cards: [], vouchers: [], bankingData: null };
 
@@ -633,17 +633,53 @@ const AskAI = () => {
         return response;
     };
 
-    const handleSubmit = (e) => {
+    const processQuery = async (query) => {
+        try {
+            const response = await fetch('https://n8n.cheq.dpdns.org/webhook/e0d56849-6354-495f-9713-9ff792f391c5', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ msg: query }),
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const data = await response.json();
+
+            // The API returns { message: "..." }
+            if (data && data.message) {
+                return {
+                    content: data.message,
+                    cards: [], // API doesn't return structured cards yet
+                    vouchers: [],
+                    bankingData: null
+                };
+            }
+            // If data is unexpected
+            throw new Error('Invalid API response format');
+
+        } catch (error) {
+            console.error('AI API Error, falling back to local logic:', error);
+            // Fallback to local logic
+            return processQueryLocal(query);
+        }
+    };
+
+    const handleSubmit = async (e) => {
         e?.preventDefault();
         if (!input.trim()) return;
 
         setMessages(prev => [...prev, { role: 'user', content: input }]);
+        const queryText = input;
         setInput('');
         setIsTyping(true);
 
-        const queryText = input;
-        setTimeout(() => {
-            const response = processQuery(queryText);
+        // processQuery is now async
+        try {
+            const response = await processQuery(queryText);
             setMessages(prev => [...prev, {
                 role: 'assistant',
                 content: response.content,
@@ -652,15 +688,24 @@ const AskAI = () => {
                 bankingData: response.bankingData,
                 followUps: getFollowUpSuggestions(queryText, response)
             }]);
+        } catch (err) {
+            setMessages(prev => [...prev, {
+                role: 'assistant',
+                content: "Sorry, I encountered an error. Please try again.",
+                cards: [], vouchers: [], bankingData: null, followUps: []
+            }]);
+        } finally {
             setIsTyping(false);
-        }, 500);
+        }
     };
 
-    const handleQuickAction = (query) => {
+    const handleQuickAction = async (query) => {
         setMessages(prev => [...prev, { role: 'user', content: query }]);
         setIsTyping(true);
-        setTimeout(() => {
-            const response = processQuery(query);
+
+        // Wait a bit to simulate processing or just call async
+        try {
+            const response = await processQuery(query);
             setMessages(prev => [...prev, {
                 role: 'assistant',
                 content: response.content,
@@ -669,8 +714,15 @@ const AskAI = () => {
                 bankingData: response.bankingData,
                 followUps: getFollowUpSuggestions(query, response)
             }]);
+        } catch (err) {
+            setMessages(prev => [...prev, {
+                role: 'assistant',
+                content: "Sorry, I encountered an error. Please try again.",
+                cards: [], vouchers: [], bankingData: null, followUps: []
+            }]);
+        } finally {
             setIsTyping(false);
-        }, 500);
+        }
     };
 
     // Clear chat handler

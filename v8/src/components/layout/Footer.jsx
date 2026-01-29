@@ -12,25 +12,34 @@ export default function Footer() {
                 </div>
                 <div className="flex flex-col md:flex-row justify-center items-center gap-8 mb-10">
                     <p className="text-theme-secondary font-medium">
-                        An Open Source Community Project created by{' '}
-                        <a
-                            className="text-accent hover:text-accent font-bold transition-colors"
-                            href="https://x.com/vaibhav_lodha"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            @vaibhav_lodha
-                        </a>.
+                        Premium Financial Tracking & Analytics
                     </p>
                 </div>
-                <div className="inline-flex items-center gap-2 rounded-full border border-green-500/20 bg-green-500/10 px-6 py-2 mb-10">
-                    <span className="material-symbols-outlined text-green-400 text-sm">check_circle</span>
-                    <span className="text-sm font-semibold text-green-400 tracking-wide">100% Free. No Ads. Just Savings.</span>
-                </div>
-                <div className="flex flex-wrap justify-center gap-8 mb-8">
-                    <Link to="/privacy" className="text-sm text-theme-muted hover:text-accent transition-colors">Privacy Policy</Link>
-                    <Link to="/terms" className="text-sm text-theme-muted hover:text-accent transition-colors">Terms of Service</Link>
-                    <Link to="/contact" className="text-sm text-theme-muted hover:text-accent transition-colors">Contact Support</Link>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-left mb-12 w-full max-w-4xl mx-auto">
+                    <div className="flex flex-col gap-3">
+                        <h4 className="font-bold text-theme-primary mb-1">Tools</h4>
+                        <Link to="/tools/effective-price" className="text-sm text-theme-secondary hover:text-accent transition-colors">Effective Price</Link>
+                        <Link to="/tools/points-transfer" className="text-sm text-theme-secondary hover:text-accent transition-colors">Points Transfer</Link>
+                        <Link to="/tools/mcc" className="text-sm text-theme-secondary hover:text-accent transition-colors">MCC Finder</Link>
+                    </div>
+                    <div className="flex flex-col gap-3">
+                        <h4 className="font-bold text-theme-primary mb-1">Track</h4>
+                        <Link to="/tools/milestones" className="text-sm text-theme-secondary hover:text-accent transition-colors">Milestones</Link>
+                        <Link to="/tools/swipe" className="text-sm text-theme-secondary hover:text-accent transition-colors">Where to Swipe</Link>
+                        <Link to="/tools/lounge" className="text-sm text-theme-secondary hover:text-accent transition-colors">Lounge Access</Link>
+                    </div>
+                    <div className="flex flex-col gap-3">
+                        <h4 className="font-bold text-theme-primary mb-1">Compare</h4>
+                        <Link to="/compare" className="text-sm text-theme-secondary hover:text-accent transition-colors">Compare Cards</Link>
+                        <Link to="/compare-banks" className="text-sm text-theme-secondary hover:text-accent transition-colors">Compare Banks</Link>
+                        <Link to="/guides" className="text-sm text-theme-secondary hover:text-accent transition-colors">Guides & Insights</Link>
+                    </div>
+                    <div className="flex flex-col gap-3">
+                        <h4 className="font-bold text-theme-primary mb-1">Legal</h4>
+                        <Link to="/privacy" className="text-sm text-theme-secondary hover:text-accent transition-colors">Privacy Policy</Link>
+                        <Link to="/terms" className="text-sm text-theme-secondary hover:text-accent transition-colors">Terms of Service</Link>
+                        <Link to="/contact" className="text-sm text-theme-secondary hover:text-accent transition-colors">Contact Support</Link>
+                    </div>
                 </div>
                 <div className="flex justify-center gap-6">
                     <a

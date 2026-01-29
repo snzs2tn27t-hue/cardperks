@@ -1,85 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useFavorites } from '../context/FavoritesContext';
+import { bankingTiers, banks, tiers } from '../data/banking';
 
 const Banking = () => {
     const [selectedBanks, setSelectedBanks] = useState(['all']);
     const [selectedTier, setSelectedTier] = useState('wealth');
     const { isFavorite, toggleFavorite: toggleFavoriteContext, getFavoriteCount, clearFavorites } = useFavorites();
     const [compareList, setCompareList] = useState([]);
-
-    const bankingTiers = [
-        {
-            id: 'hdfc-imperia',
-            bank: 'HDFC',
-            bankColor: '#004c8f',
-            tierType: 'Private Wealth',
-            tierName: 'Imperia Banking',
-            tagline: 'Top-tier wealth management for HNWIs.',
-            tier: 'wealth',
-            eligibility: [
-                { label: 'Monthly Avg Balance', value: '₹ 10 Lakhs' },
-                { label: 'Total Relationship Value', value: '₹ 30 Lakhs' },
-                { label: 'Net Salary Credit', value: '₹ 3 Lakhs/mo' },
-            ],
-            benefits: [
-                { title: 'Infinia Eligibility', desc: 'Fast-track access.' },
-                { title: 'Locker', desc: 'Flat 50% waiver on rentals.' },
-            ],
-            cta: 'Check Eligibility',
-        },
-        {
-            id: 'icici-wealth',
-            bank: 'ICICI',
-            bankColor: '#f37e20',
-            tierType: 'Wealth Mgmt',
-            tierName: 'Wealth Management',
-            tagline: 'Holistic family banking solutions.',
-            tier: 'wealth',
-            eligibility: [
-                { label: 'Monthly Avg Balance', value: '₹ 10 Lakhs' },
-                { label: 'Total Relationship Value', value: '₹ 50 Lakhs' },
-                { label: 'Home Loan Value', value: '> ₹ 2 Crores' },
-            ],
-            benefits: [
-                { title: 'Family Banking', desc: 'Benefits for 4 members.' },
-                { title: 'Golf Access', desc: 'Complimentary lessons.' },
-            ],
-            cta: 'View Details',
-        },
-        {
-            id: 'axis-burgundy',
-            bank: 'AXIS',
-            bankColor: '#97144d',
-            tierType: 'Burgundy',
-            tierName: 'Burgundy',
-            tagline: 'Curated banking for the affluent.',
-            tier: 'wealth',
-            eligibility: [
-                { label: 'Monthly Avg Balance', value: '₹ 10 Lakhs' },
-                { label: 'Total Relationship Value', value: '₹ 30 Lakhs' },
-                { label: 'Net Salary Credit', value: '₹ 3 Lakhs/mo' },
-            ],
-            benefits: [
-                { title: 'Debit Card', desc: 'Zero convenience fees.' },
-                { title: 'Dining', desc: 'BookMyShow tickets.' },
-            ],
-            cta: 'View Details',
-        },
-    ];
-
-    const banks = [
-        { id: 'all', name: 'All Banks', count: 24 },
-        { id: 'hdfc', name: 'HDFC Bank', count: 8 },
-        { id: 'icici', name: 'ICICI Bank', count: 6 },
-        { id: 'axis', name: 'Axis Bank', count: 5 },
-    ];
-
-    const tiers = [
-        { id: 'wealth', name: 'Wealth / Private', count: 4 },
-        { id: 'premium', name: 'Premium', count: 12 },
-        { id: 'salary', name: 'Salary', count: 8 },
-    ];
+    const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
     const toggleFavorite = (tierId) => {
         toggleFavoriteContext('banking', tierId);
@@ -101,8 +30,26 @@ const Banking = () => {
     return (
         <div className="flex flex-1 overflow-hidden relative font-display text-theme-primary bg-theme-bg">
 
-            {/* Sidebar */}
-            <aside className="w-72 flex-shrink-0 flex flex-col bg-theme-surface border-r border-theme-border overflow-y-auto z-20 hidden lg:flex scrollbar-thin scrollbar-theme">
+            {/* Mobile Sidebar Overlay */}
+            {mobileSidebarOpen && (
+                <div
+                    className="lg:hidden fixed inset-0 bg-black/60 z-40"
+                    onClick={() => setMobileSidebarOpen(false)}
+                />
+            )}
+
+            {/* Sidebar - desktop always visible, mobile as drawer */}
+            <aside className={`${mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 fixed lg:relative z-50 lg:z-auto w-72 flex-shrink-0 flex flex-col bg-theme-surface border-r border-theme-border overflow-y-auto transition-transform duration-300 h-full scrollbar-thin scrollbar-theme`}>
+                {/* Mobile close button */}
+                <div className="lg:hidden flex items-center justify-between p-4 border-b border-theme-border">
+                    <span className="text-theme-primary font-bold">Filters</span>
+                    <button
+                        onClick={() => setMobileSidebarOpen(false)}
+                        className="size-8 flex items-center justify-center rounded-full bg-theme-surface-hover text-theme-muted hover:text-theme-primary transition-colors"
+                    >
+                        <span className="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+                </div>
                 <div className="p-6 flex flex-col gap-6 flex-1">
                     {/* Header */}
                     <div className="flex items-center justify-between">
@@ -207,9 +154,19 @@ const Banking = () => {
             <main className="flex-1 overflow-y-auto p-6 lg:p-8">
                 {/* Page Header */}
                 <div className="mb-8">
-                    <div className="flex items-center gap-2 mb-3">
-                        <span className="material-symbols-outlined text-accent text-lg">verified_user</span>
-                        <span className="text-xs font-semibold text-accent uppercase tracking-widest">Private Banking Selection</span>
+                    <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-2">
+                            <span className="material-symbols-outlined text-accent text-lg">verified_user</span>
+                            <span className="text-xs font-semibold text-accent uppercase tracking-widest">Private Banking Selection</span>
+                        </div>
+                        {/* Mobile filter button */}
+                        <button
+                            onClick={() => setMobileSidebarOpen(true)}
+                            className="lg:hidden flex items-center gap-2 px-4 py-2 rounded-lg bg-theme-surface-hover border border-theme-border text-theme-primary text-sm font-medium transition-all hover:border-accent-secondary/50"
+                        >
+                            <span className="material-symbols-outlined text-[18px]">filter_alt</span>
+                            Filters
+                        </button>
                     </div>
                     <h1 className="text-3xl md:text-4xl font-serif font-bold text-theme-primary tracking-wide mb-2">
                         Banking Tiers Decoded

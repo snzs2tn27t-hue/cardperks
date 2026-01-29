@@ -71,10 +71,6 @@ export default function Sidebar() {
 
             {/* Bottom Section */}
             <div className="flex flex-col gap-2 border-t border-theme-border p-4">
-                <a href="https://x.com/vaibhav_lodha" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-theme-secondary transition-all hover:bg-white/5 hover:text-theme-primary">
-                    <span className="material-symbols-outlined text-[20px]">close</span>
-                    Follow X
-                </a>
                 <Link to="/settings" className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all ${isActive('/settings') ? 'bg-accent/10 text-accent' : 'text-theme-secondary hover:bg-white/5 hover:text-theme-primary'}`}>
                     <span className="material-symbols-outlined text-[20px]">settings</span>
                     Settings

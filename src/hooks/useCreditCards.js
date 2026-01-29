@@ -72,8 +72,12 @@ const transformCreditCard = (card) => {
     }
 
     // Extract annual fee from nested structure
-    const annualFee = card.fees?.annual !== undefined && card.fees?.annual !== null
-        ? (card.fees.annual === 0 ? 'Lifetime Free' : `₹${card.fees.annual.toLocaleString('en-IN')}`)
+    const annualFeeVal = card.fees?.annual !== undefined && card.fees?.annual !== null
+        ? card.fees.annual
+        : (card.fees?.renewal !== undefined ? card.fees.renewal : undefined);
+
+    const annualFee = annualFeeVal !== undefined
+        ? (annualFeeVal === 0 ? 'Lifetime Free' : `₹${annualFeeVal.toLocaleString('en-IN')}`)
         : 'N/A';
 
     // Extract joining fee
@@ -200,7 +204,7 @@ export const useCreditCards = (options = {}) => {
             // Start new fetch
             cache.promise = (async () => {
                 try {
-                    const response = await fetch('/api/credit-cards/');
+                    const response = await fetch('https://tracker.cheq.dpdns.org/api/credit-cards/');
                     if (!response.ok) {
                         throw new Error('Failed to fetch credit cards');
                     }

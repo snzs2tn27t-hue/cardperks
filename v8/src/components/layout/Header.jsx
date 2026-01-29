@@ -1,22 +1,23 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { allCards } from '../../data/creditCards';
+import { allVouchers } from '../../data/vouchers';
+import { latestInsights } from '../../data/guides';
+import { bankingTiers } from '../../data/banking';
 
-// Sample search data - in a real app, this would come from an API or context
-const searchData = [
-    { type: 'card', name: 'HDFC Infinia', path: '/cards', icon: 'credit_card' },
-    { type: 'card', name: 'Axis Magnus', path: '/cards', icon: 'credit_card' },
-    { type: 'card', name: 'Amex Platinum', path: '/cards', icon: 'credit_card' },
-    { type: 'card', name: 'ICICI Sapphiro', path: '/cards', icon: 'credit_card' },
-    { type: 'voucher', name: 'Amazon Pay', path: '/vouchers', icon: 'sell' },
-    { type: 'voucher', name: 'Swiggy Money', path: '/vouchers', icon: 'sell' },
-    { type: 'voucher', name: 'Flipkart', path: '/vouchers', icon: 'sell' },
+// Static page/tool links
+const staticSearchItems = [
     { type: 'tool', name: 'Effective Price Calculator', path: '/tools/effective-price', icon: 'calculate' },
     { type: 'tool', name: 'MCC Finder', path: '/tools/mcc', icon: 'qr_code_scanner' },
     { type: 'tool', name: 'Lounge Access', path: '/tools/lounge', icon: 'airline_seat_recline_extra' },
     { type: 'tool', name: 'Milestone Tracker', path: '/tools/milestones', icon: 'flag' },
     { type: 'tool', name: 'Perk AI', path: '/tools/perk-ai', icon: 'auto_awesome' },
+    { type: 'tool', name: 'Points Transfer', path: '/tools/points-transfer', icon: 'swap_horiz' },
+    { type: 'tool', name: 'Where To Swipe', path: '/tools/swipe', icon: 'credit_score' },
     { type: 'page', name: 'Guides', path: '/guides', icon: 'menu_book' },
-    { type: 'page', name: 'Banking', path: '/banking', icon: 'account_balance' },
+    { type: 'page', name: 'Banking Tiers', path: '/banking', icon: 'account_balance' },
+    { type: 'page', name: 'Favorites', path: '/favorites', icon: 'favorite' },
+    { type: 'page', name: 'Compare Cards', path: '/compare', icon: 'compare_arrows' },
 ];
 
 export default function Header() {
@@ -26,6 +27,57 @@ export default function Header() {
     const [showDropdown, setShowDropdown] = useState(false);
     const [selectedIndex, setSelectedIndex] = useState(-1);
     const searchRef = useRef(null);
+
+    // Build dynamic search data from all sources
+    const searchData = useMemo(() => {
+        const items = [...staticSearchItems];
+
+        // Add cards
+        allCards.slice(0, 20).forEach(card => {
+            items.push({
+                type: 'card',
+                name: card.name || card.title,
+                path: `/cards/${card.slug || card.id}`,
+                icon: 'credit_card',
+                subtitle: card.bank
+            });
+        });
+
+        // Add vouchers
+        allVouchers.forEach(voucher => {
+            items.push({
+                type: 'voucher',
+                name: voucher.name,
+                path: '/vouchers',
+                icon: 'sell',
+                subtitle: voucher.category
+            });
+        });
+
+        // Add guides
+        latestInsights.forEach(guide => {
+            items.push({
+                type: 'guide',
+                name: guide.title,
+                path: '/guides',
+                icon: 'article',
+                subtitle: guide.category
+            });
+        });
+
+        // Add banking tiers
+        bankingTiers.forEach(tier => {
+            items.push({
+                type: 'banking',
+                name: `${tier.bank} ${tier.tierName}`,
+                path: `/banking/${tier.id}`,
+                icon: 'account_balance',
+                subtitle: tier.tierType
+            });
+        });
+
+        return items;
+    }, []);
 
     const isActive = (path) => {
         if (path === '/') return location.pathname === '/';
@@ -104,12 +156,12 @@ export default function Header() {
 
                 {/* Search Dropdown */}
                 {showDropdown && (
-                    <div className="absolute top-full left-0 right-0 mt-2 rounded-xl border border-theme-border bg-theme-surface shadow-2xl overflow-hidden z-50">
+                    <div className="absolute top-full left-0 right-0 mt-2 rounded-xl border border-theme-border bg-theme-surface shadow-2xl overflow-hidden z-50 max-h-[400px] overflow-y-auto">
                         {filteredResults.length > 0 ? (
                             <div className="divide-y divide-theme-border">
                                 {filteredResults.map((result, index) => (
                                     <button
-                                        key={`${result.type}-${result.name}`}
+                                        key={`${result.type}-${result.name}-${index}`}
                                         className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors ${index === selectedIndex
                                             ? 'bg-accent/10 text-accent'
                                             : 'text-theme-primary hover:bg-white/5'
@@ -118,9 +170,11 @@ export default function Header() {
                                         onMouseEnter={() => setSelectedIndex(index)}
                                     >
                                         <span className="material-symbols-outlined text-[18px] text-accent-dim">{result.icon}</span>
-                                        <div className="flex-1">
-                                            <p className="text-sm font-medium">{result.name}</p>
-                                            <p className="text-xs text-accent-dim capitalize">{result.type}</p>
+                                        <div className="flex-1 min-w-0">
+                                            <p className="text-sm font-medium truncate">{result.name}</p>
+                                            <p className="text-xs text-accent-dim capitalize truncate">
+                                                {result.subtitle ? `${result.subtitle} · ${result.type}` : result.type}
+                                            </p>
                                         </div>
                                         <span className="material-symbols-outlined text-[16px] text-accent-dim/50">arrow_forward</span>
                                     </button>
